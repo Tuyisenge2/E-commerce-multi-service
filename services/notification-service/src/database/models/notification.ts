@@ -2,10 +2,10 @@ import { DataTypes, Model, Sequelize, UUIDV4 } from "sequelize";
 import { NotificationAttributes } from "../../types/model";
 
 export class Notification extends Model<NotificationAttributes> {
-	public id!: string;
-	public message!: string;
-	public unread!: boolean;
-	public userId!: string;
+	declare id: string;
+	declare message: string;
+	declare unread: boolean;
+	declare userId: string;
 
 }
 

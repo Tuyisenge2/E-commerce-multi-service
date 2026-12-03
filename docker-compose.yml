@@ -96,6 +96,7 @@ services:
       PORT: 3004
       DB_SCHEMA: orders
       USER_SERVICE_URL: http://user-service:3001
+      CATALOG_SERVICE_URL: http://catalog-service:3002
     ports:
       - "3004:3004"
     labels:

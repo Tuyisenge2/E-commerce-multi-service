@@ -2,7 +2,7 @@ import Joi from "joi";
 
 const salesValidation = Joi.object({
 	status: Joi.string()
-		.valid("Pending", "canceled", "delivered")
+		.valid("pending", "Pending", "canceled", "delivered")
 		.required()
 		.messages({
 			"string.empty": "status field can't be empty!",

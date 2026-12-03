@@ -11,5 +11,5 @@
 		"jsx": "react",
 		"types": ["node", "express"]
 	},
-	"include": ["src/index.ts"]
+	"include": ["src/index.ts", "src/migrateCategories.ts"]
 }

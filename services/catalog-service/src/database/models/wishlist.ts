@@ -5,9 +5,9 @@ import { Product } from "./product";
 import { WishesAttributes, WishesCreationAttributes } from "../../types/model";
 
 export class Wishes extends Model<WishesAttributes, WishesCreationAttributes> {
-	public id!: string;
-	public userId!: string;
-	public productId!: string;
+	declare id: string;
+	declare userId: string;
+	declare productId: string;
 
 	public static associate(models: {
 		User: typeof User;

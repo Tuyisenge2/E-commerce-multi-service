@@ -40,7 +40,8 @@ const userHasCart = async (req: Request, res: Response, next: NextFunction) => {
 	const userId = (req as ExpandedRequest).user?.id;
 	const token = req.headers.authorization?.replace("Bearer ", "");
 	const cart = await findUserCartById(userId as string, token);
-	if (!cart) {
+	// The cart service answers an empty cart with `[]`, not a cart object.
+	if (!cart || Array.isArray(cart) || !Array.isArray(cart.products)) {
 		return sendResponse(
 			res,
 			404,
@@ -58,7 +59,7 @@ const cartHasProducts = async (
 	next: NextFunction,
 ) => {
 	const cart = (req as CartRequest).cart;
-	const products: cartItem[] = cart.products;
+	const products: cartItem[] = Array.isArray(cart?.products) ? cart.products : [];
 	if (products.length < 1) {
 		return sendResponse(
 			res,
@@ -73,7 +74,7 @@ const cartHasProducts = async (
 const TAMOUNT_NOTBELOW = (lessAmount: number = 500) => {
 	return async (req: Request, res: Response, next: NextFunction) => {
 		const cart = (req as CartRequest).cart;
-		if (cart.total < lessAmount) {
+		if (Number(cart?.total) < lessAmount) {
 			return sendResponse(
 				res,
 				400,
@@ -171,6 +172,14 @@ const requestToPay = async (
 
 			return next();
 		} catch (error: any) {
+			if (!error?.response) {
+				return sendResponse(
+					res,
+					502,
+					"BAD GATEWAY",
+					"Mobile Money is unreachable right now. Please try again.",
+				);
+			}
 			if (error.response.statusText === "Conflict") {
 				(req as MomoInfo).momoInfo = {
 					XReferenceId: headers["X-Reference-Id"] as unknown as string,
@@ -181,7 +190,7 @@ const requestToPay = async (
 					res,
 					error.response.status,
 					error.response.statusText,
-					error.data.message,
+					error.response.data?.message ?? "Mobile Money rejected the payment request.",
 				);
 			}
 		}

@@ -4,11 +4,11 @@ import { User } from "./User";
 import { Product } from "./product";
 
 export class Reviews extends Model<reviewsAttribute, reviewCreationAttributes> {
-	public id!: string;
-	public userId!: string;
-	public productId!: string;
-	public feedBack!: string;
-	public ratings!: number;
+	declare id: string;
+	declare userId: string;
+	declare productId: string;
+	declare feedBack: string;
+	declare ratings: number;
 	public static associate(models: {
 		User: typeof User;
 		Product: typeof Product;

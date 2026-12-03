@@ -2,9 +2,9 @@ import { DataTypes, Model, Sequelize, UUIDV4 } from "sequelize";
 import { messageModelAttributes } from "../../types/model";
 
 export class Message extends Model<messageModelAttributes> {
-	public id!: string;
-	public senderId!: string;
-	public message!: string;
+	declare id: string;
+	declare senderId: string;
+	declare message: string;
 
 }
 

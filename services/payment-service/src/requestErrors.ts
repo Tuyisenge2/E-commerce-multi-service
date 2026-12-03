@@ -36,9 +36,12 @@ export const requestErrorHandler: ErrorRequestHandler = (
 		res.status(status).json({ message: "Request rejected" });
 		return;
 	}
+	// Log the reason server-side (never sent to the client) so failures can be traced.
 	console.error(
 		`Request failed: ${req.method} ${req.path}`,
 		error?.name ?? "Error",
+		error?.message ?? "",
+		error?.stack?.split("\n")[1]?.trim() ?? "",
 	);
 	res.status(500).json({ message: "Unable to complete request" });
 };

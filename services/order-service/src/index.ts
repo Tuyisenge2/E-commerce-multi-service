@@ -8,10 +8,12 @@ import {
 import databaseModels from "./database/config/db.config";
 import auth, { ExpandedRequest } from "./middlewares/auth";
 import { corsOptions } from "./config/cors";
+import salesRoutes from "./routes/salesRoute";
 
 const app = express();
 app.use(cors(corsOptions));
 app.use(express.json());
+app.use("/api/v1/sales", salesRoutes);
 app.get(
 	"/health",
 	asyncHandler((_request, response) =>

@@ -8,14 +8,14 @@ export class Payments extends Model<
 	PaymentsModelAttributes,
 	paymentsCreationAttributes
 > {
-	public id!: string;
-	public payerId!: string;
-	public paymentMethod!: string;
-	public paymentId!: string;
-	public sessionId!: string;
-	public orderId!: string;
-	public status!: string;
-	public phoneNumber!: string;
+	declare id: string;
+	declare payerId: string;
+	declare paymentMethod: string;
+	declare paymentId: string;
+	declare sessionId: string;
+	declare orderId: string;
+	declare status: string;
+	declare phoneNumber: string;
 
 }
 

@@ -12,16 +12,16 @@ export class Product extends Model<
 	ProductAttributes,
 	ProductCreationAttributes
 > {
-	public id!: string;
-	public name!: string;
-	public price!: number;
-	public images!: string[];
-	public discount!: number;
-	public quantity!: number;
-	public sellerId!: string;
-	public categoryId!: string;
-	public expiryDate!: Date;
-	public isAvailable!: boolean;
+	declare id: string;
+	declare name: string;
+	declare price: number;
+	declare images: string[];
+	declare discount: number;
+	declare quantity: number;
+	declare sellerId: string;
+	declare categoryId: string;
+	declare expiryDate: Date;
+	declare isAvailable: boolean;
 
 	public static associate(models: {
 		User: typeof User;
