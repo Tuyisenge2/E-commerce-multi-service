@@ -67,10 +67,25 @@ const seller = (req: AuthRequest, res: Response, next: NextFunction) =>
 	req.user?.role === "SELLER" || req.user?.role === "ADMIN"
 		? next()
 		: res.status(403).json({ message: "Seller access required" });
+/** Buyers, and sellers shopping on someone else's store, can buy, review and wishlist. */
 const buyer = (req: AuthRequest, res: Response, next: NextFunction) =>
-	req.user?.role === "BUYER"
+	req.user?.role === "BUYER" || req.user?.role === "SELLER"
 		? next()
 		: res.status(403).json({ message: "Buyer access required" });
+/** Stops sellers reviewing or wishlisting their own products. */
+const notOwnProduct =
+	(action: string) =>
+	async (req: AuthRequest, res: Response, next: NextFunction) => {
+		const product = req.body?.productId
+			? await Product.findByPk(String(req.body.productId))
+			: null;
+		if (!product) return res.status(404).json({ message: "Product not found" });
+		if (product.get("sellerId") === req.user?.id)
+			{return res
+				.status(403)
+				.json({ message: `You can't ${action} your own product` });}
+		return next();
+	};
 const app = express();
 app.use(cors(corsOptions));
 app.use(express.json());
@@ -105,6 +120,7 @@ app.post(
 	"/api/v1/reviews",
 	asyncHandler(auth),
 	asyncHandler(buyer),
+	asyncHandler(notOwnProduct("review")),
 	asyncHandler(async (req: AuthRequest, res) =>
 		res
 			.status(201)
@@ -135,6 +151,7 @@ app.post(
 	"/api/v1/wishes",
 	asyncHandler(auth),
 	asyncHandler(buyer),
+	asyncHandler(notOwnProduct("wishlist")),
 	asyncHandler(async (req: AuthRequest, res) => {
 		const existing = await Wish.findOne({
 			where: { productId: req.body.productId, userId: req.user?.id },

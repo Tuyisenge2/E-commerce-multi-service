@@ -327,6 +327,7 @@ const isAdmin = async (
 		const role = decoded.role;
 		if (role) {
 			if (role === "ADMIN") {
+				req.user = decoded;
 				if (decoded.isPasswordExpired) {
 					return sendResponse(
 						res,

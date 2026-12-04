@@ -44,6 +44,10 @@ export const isProductExist = async (
 	if (!product.isAvailable) {
 		return sendResponse(res, 403, "FORBIDDEN", "product is not available");
 	}
+	// Sellers can shop, but not on their own store.
+	if (product.sellerId && product.sellerId === (req as ExpandedRequest).user?.id) {
+		return sendResponse(res, 403, "FORBIDDEN", "You can't buy your own product");
+	}
 	if (product.quantity < quantity) {
 		return sendResponse(res, 404, "NOT FOUND", "Not enough quantity in stock");
 	}

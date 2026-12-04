@@ -6,6 +6,7 @@ import passport from "./middlewares/passport";
 import userRoutes from "./routes/userRoutes";
 import profileRouter from "./routes/profileRouter";
 import { roleRoutes } from "./routes/roleRoutes";
+import sellerApplicationRoutes from "./routes/sellerApplicationRoutes";
 import { connectionToDatabase } from "./database/config/db.config";
 import databaseModels from "./database/config/db.config";
 import jwt from "jsonwebtoken";
@@ -33,6 +34,7 @@ app.get(
 		response.json({ service: "user-service", status: "ok" }),
 	),
 );
+app.use("/api/v1/seller-applications", sellerApplicationRoutes);
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1", profileRouter);
 app.use("/api/v1", roleRoutes);

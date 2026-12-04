@@ -4,6 +4,7 @@ import blacklistModel from "./blacklist";
 import resetPasswordModel from "./resetPassword";
 import roleModel from "./role";
 import tokenModel from "./token";
+import sellerApplicationModel from "./sellerApplication";
 
 const Models = (sequelize: Sequelize) => {
 	const User = userModel(sequelize);
@@ -13,7 +14,9 @@ const Models = (sequelize: Sequelize) => {
 	const resetPassword = resetPasswordModel(sequelize);
 	User.belongsTo(role, { as: "Roles", foreignKey: "role" });
 	role.hasMany(User, { as: "Users", foreignKey: "role" });
-	return { User, role, Token, Blacklist, resetPassword };
+	const SellerApplication = sellerApplicationModel(sequelize);
+	SellerApplication.belongsTo(User, { as: "applicant", foreignKey: "userId" });
+	return { User, role, Token, Blacklist, resetPassword, SellerApplication };
 };
 
 export default Models;

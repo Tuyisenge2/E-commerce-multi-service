@@ -5,6 +5,7 @@ import userMiddleware from "../middlewares/user.middleware";
 import otpIsValid from "../middlewares/otp";
 import { resetPasswort, forgotPassword } from "../controllers/resetPasswort";
 import authentication from "../middlewares/auth";
+import { refreshToken } from "../controllers/tokenController";
 
 const userRoutes = express.Router();
 userRoutes.post(
@@ -50,6 +51,11 @@ userRoutes.patch(
 userRoutes.get(
 	"/account/verify/:token",
 	asyncHandler(userController.accountVerify),
+);
+userRoutes.post(
+	"/token/refresh",
+	asyncHandler(authentication.authenticateUser),
+	asyncHandler(refreshToken),
 );
 userRoutes.post(
 	"/logout",
