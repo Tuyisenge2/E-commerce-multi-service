@@ -11,6 +11,7 @@ import databaseModels from "./database/config/db.config";
 import jwt from "jsonwebtoken";
 import { ACCESS_TOKEN_SECRET } from "./utils/keys";
 import { corsOptions } from "./config/cors";
+import { startKeepAlive } from "./keepAlive";
 
 const app = express();
 app.use(cors(corsOptions));
@@ -72,7 +73,10 @@ app.use(requestErrorHandler);
 connectionToDatabase()
 	.then(() => {
 		const port = Number(process.env.PORT ?? 3001);
-		app.listen(port, () => console.log(`user-service listening on ${port}`));
+		app.listen(port, () => {
+			console.log(`user-service listening on ${port}`);
+			startKeepAlive("user-service");
+		});
 	})
 	.catch((error) => {
 		console.error("Unable to connect to user database", error);

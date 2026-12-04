@@ -5,6 +5,7 @@ import cartRouter from "./routes/cartRoutes";
 import { connectionToDatabase } from "./database/config/db.config";
 import databaseModels from "./database/config/db.config";
 import { corsOptions } from "./config/cors";
+import { startKeepAlive } from "./keepAlive";
 
 const app = express();
 app.use(cors(corsOptions));
@@ -40,7 +41,10 @@ app.use(requestErrorHandler);
 connectionToDatabase()
 	.then(() => {
 		const port = Number(process.env.PORT ?? 3003);
-		app.listen(port, () => console.log(`cart-service listening on ${port}`));
+		app.listen(port, () => {
+			console.log(`cart-service listening on ${port}`);
+			startKeepAlive("cart-service");
+		});
 	})
 	.catch((error) => {
 		console.error("Unable to connect to cart database", error);

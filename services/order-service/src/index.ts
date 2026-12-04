@@ -9,6 +9,7 @@ import databaseModels from "./database/config/db.config";
 import auth, { ExpandedRequest } from "./middlewares/auth";
 import { corsOptions } from "./config/cors";
 import salesRoutes from "./routes/salesRoute";
+import { startKeepAlive } from "./keepAlive";
 
 const app = express();
 app.use(cors(corsOptions));
@@ -117,7 +118,10 @@ app.use(requestErrorHandler);
 connectionToDatabase()
 	.then(() => {
 		const port = Number(process.env.PORT ?? 3004);
-		app.listen(port, () => console.log(`order-service listening on ${port}`));
+		app.listen(port, () => {
+			console.log(`order-service listening on ${port}`);
+			startKeepAlive("order-service");
+		});
 	})
 	.catch((error) => {
 		console.error("Unable to connect to order database", error);

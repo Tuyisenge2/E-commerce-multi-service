@@ -4,6 +4,7 @@ import cors from "cors";
 import paymentRouter from "./routes/paymentsRoutes";
 import { connectionToDatabase } from "./database/config/db.config";
 import { corsOptions } from "./config/cors";
+import { startKeepAlive } from "./keepAlive";
 
 const app = express();
 app.use(cors(corsOptions));
@@ -21,7 +22,10 @@ app.use(requestErrorHandler);
 connectionToDatabase()
 	.then(() => {
 		const port = Number(process.env.PORT ?? 3005);
-		app.listen(port, () => console.log(`payment-service listening on ${port}`));
+		app.listen(port, () => {
+			console.log(`payment-service listening on ${port}`);
+			startKeepAlive("payment-service");
+		});
 	})
 	.catch((error) => {
 		console.error("Unable to connect to payment database", error);

@@ -9,6 +9,7 @@ import { db, Product } from "./catalogData";
 import { categoryRouter } from "./categories";
 import { productRouter } from "./products";
 import { serializeProducts } from "./productCategories";
+import { startKeepAlive } from "./keepAlive";
 
 class Review extends Model {
 	declare id: string;
@@ -162,7 +163,10 @@ app.use(requestErrorHandler);
 db.authenticate()
 	.then(() =>
 		app.listen(Number(process.env.PORT ?? 3002), () =>
-			console.log("catalog-service listening on 3002"),
+			{
+				console.log(`catalog-service listening on ${process.env.PORT ?? 3002}`);
+				startKeepAlive("catalog-service");
+			},
 		),
 	)
 	.catch((error) => {

@@ -6,6 +6,7 @@ import databaseModels from "./database/config/db.config";
 import auth, { ExpandedRequest } from "./middlewares/auth";
 import { randomUUID } from "crypto";
 import { corsOptions } from "./config/cors";
+import { startKeepAlive } from "./keepAlive";
 
 const app = express();
 app.use(cors(corsOptions));
@@ -76,9 +77,10 @@ app.use(requestErrorHandler);
 connectionToDatabase()
 	.then(() => {
 		const port = Number(process.env.PORT ?? 3006);
-		app.listen(port, () =>
-			console.log(`notification-service listening on ${port}`),
-		);
+		app.listen(port, () => {
+			console.log(`notification-service listening on ${port}`);
+			startKeepAlive("notification-service");
+		});
 	})
 	.catch((error) => {
 		console.error("Unable to connect to notification database", error);
